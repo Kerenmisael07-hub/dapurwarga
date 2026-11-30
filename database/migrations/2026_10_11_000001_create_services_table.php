@@ -6,20 +6,29 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Run the migrations.
+     */
     public function up(): void
     {
         Schema::create('services', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->string('name');
+            $table->string('category')->default('Perbaikan Rumah');
+            $table->unsignedInteger('price')->default(0);
+            $table->string('price_unit')->default('Panggilan');
             $table->text('description')->nullable();
-            $table->string('category', 100);
-            $table->string('price')->nullable();
+            $table->enum('status', ['tersedia', 'sibuk'])->default('tersedia');
+            $table->string('whatsapp_number')->nullable();
             $table->boolean('available')->default(true);
             $table->timestamps();
         });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
         Schema::dropIfExists('services');

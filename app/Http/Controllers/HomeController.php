@@ -119,6 +119,7 @@ class HomeController extends Controller
                 ->get(),
             'services' => $query === '' ? collect() : Service::with('provider')
                 ->where('available', true)
+                ->where('status', 'tersedia')
                 ->where(function (Builder $builder) use ($query) {
                     $builder->where('name', 'like', "%{$query}%")
                         ->orWhere('description', 'like', "%{$query}%")

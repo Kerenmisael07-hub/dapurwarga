@@ -37,7 +37,7 @@
                 </div>
                 <div>
                     <label for="price" class="font-label-md text-label-md">Tarif</label>
-                    <input id="price" name="price" value="{{ old('price', $service?->price) }}" placeholder="Contoh: Mulai Rp 75.000" class="mt-2 w-full rounded-lg border border-outline-variant px-4 py-2.5">
+                    <input id="price" name="price" type="number" min="0" value="{{ old('price', $service?->price) }}" placeholder="Contoh: 75000" class="mt-2 w-full rounded-lg border border-outline-variant px-4 py-2.5">
                 </div>
                 <div>
                     <label for="description" class="font-label-md text-label-md">Deskripsi</label>

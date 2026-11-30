@@ -61,14 +61,24 @@ class User extends Authenticatable
         return $this->hasMany(Menu::class, 'user_id');
     }
 
-    public function orders()
-    {
-        return $this->hasMany(Order::class, 'user_id');
-    }
-
     public function services()
     {
         return $this->hasMany(Service::class, 'user_id');
+    }
+
+    public function serviceOptions()
+    {
+        return $this->hasMany(ServiceOption::class, 'user_id');
+    }
+
+    public function serviceOrders()
+    {
+        return $this->hasMany(ServiceOrder::class, 'user_id');
+    }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class, 'user_id');
     }
 
     public function authoredRtContents()

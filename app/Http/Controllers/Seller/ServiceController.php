@@ -24,6 +24,10 @@ class ServiceController extends Controller
     {
         $data = $this->validated($request);
         $data['user_id'] = auth()->id();
+        $data['available'] = (bool) ($data['available'] ?? false);
+        $data['status'] = $data['available'] ? 'tersedia' : 'sibuk';
+        $data['price_unit'] = 'Panggilan';
+        $data['price'] = (int) ($data['price'] ?? 0);
         Service::create($data);
 
         return redirect()->route('seller.services.index')->with('success', 'Layanan berhasil ditambahkan.');
@@ -39,7 +43,12 @@ class ServiceController extends Controller
     public function update(Request $request, Service $service)
     {
         $this->authorizeService($service);
-        $service->update($this->validated($request));
+        $data = $this->validated($request);
+        $data['available'] = (bool) ($data['available'] ?? false);
+        $data['status'] = $data['available'] ? 'tersedia' : 'sibuk';
+        $data['price_unit'] = 'Panggilan';
+        $data['price'] = (int) ($data['price'] ?? 0);
+        $service->update($data);
 
         return redirect()->route('seller.services.index')->with('success', 'Layanan berhasil diperbarui.');
     }
@@ -63,7 +72,7 @@ class ServiceController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:2000'],
             'category' => ['required', 'string', 'max:100'],
-            'price' => ['nullable', 'string', 'max:100'],
+            'price' => ['nullable', 'integer', 'min:0'],
             'available' => ['nullable', 'boolean'],
         ]);
     }
