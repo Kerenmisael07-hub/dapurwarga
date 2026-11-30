@@ -1,7 +1,7 @@
 @extends('admin.layout')
 
 @section('content')
-<div class="mb-5 flex flex-wrap justify-end gap-3"><a href="{{ route('admin.info-rt.community') }}" class="inline-flex items-center justify-center gap-2 rounded-lg border border-primary px-4 py-2.5 font-semibold text-primary">Kelola Info Lingkungan</a><a href="{{ route('admin.info-rt.create') }}" class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 font-semibold text-on-primary"><span class="material-symbols-outlined text-[18px]">add</span>Buat Informasi</a></div>
+<div class="mb-5 flex flex-wrap justify-end gap-2"><a href="{{ route('admin.info-rt.gallery.index') }}" class="inline-flex items-center justify-center gap-2 rounded-lg border border-primary px-4 py-2.5 font-semibold text-primary"><span class="material-symbols-outlined text-[18px]">photo_library</span>Galeri Kegiatan</a><a href="{{ route('admin.info-rt.create') }}" class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 font-semibold text-on-primary"><span class="material-symbols-outlined text-[18px]">add</span>Buat Informasi</a></div>
 <div class="grid grid-cols-3 gap-3 mb-5">
     @foreach ([['Total konten', $contents->total(), 'article'], ['Published', $contents->getCollection()->where('status', 'published')->count(), 'public'], ['Draft', $contents->getCollection()->where('status', 'draft')->count(), 'edit_note']] as [$label, $value, $icon])
         <div class="rounded-2xl border border-outline-variant bg-surface-container-lowest p-4 shadow-sm"><span class="material-symbols-outlined text-primary">{{ $icon }}</span><p class="mt-2 text-2xl font-bold text-primary">{{ $value }}</p><p class="text-xs text-on-surface-variant">{{ $label }}</p></div>

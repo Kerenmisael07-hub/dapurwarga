@@ -24,7 +24,8 @@
                         ['label' => 'Manajemen Pesanan', 'description' => 'Pantau seluruh pesanan', 'icon' => 'receipt_long', 'route' => 'admin.orders.index', 'active' => str_starts_with($currentRoute ?? '', 'admin.orders.')],
                         ['label' => 'Kelola Menu', 'description' => 'Moderasi menu seller', 'icon' => 'restaurant_menu', 'route' => 'admin.menus.index', 'active' => str_starts_with($currentRoute ?? '', 'admin.menus.')],
                         ['label' => 'Kelola Layanan', 'description' => 'Moderasi layanan warga', 'icon' => 'handyman', 'route' => 'admin.services.index', 'active' => str_starts_with($currentRoute ?? '', 'admin.services.')],
-                        ['label' => 'Kelola Info RT', 'description' => 'Kelola informasi warga', 'icon' => 'campaign', 'route' => 'admin.info-rt.index', 'active' => str_starts_with($currentRoute ?? '', 'admin.info-rt.')],
+                        ['label' => 'Kelola Info RT', 'description' => 'Kelola informasi warga', 'icon' => 'campaign', 'route' => 'admin.info-rt.index', 'active' => str_starts_with($currentRoute ?? '', 'admin.info-rt.') && ! str_starts_with($currentRoute ?? '', 'admin.info-rt.gallery.')],
+                        ['label' => 'Galeri Kegiatan', 'description' => 'Kelola foto kegiatan warga', 'icon' => 'photo_library', 'route' => 'admin.info-rt.gallery.index', 'active' => str_starts_with($currentRoute ?? '', 'admin.info-rt.gallery.')],
                     ],
                 ],
             ]
@@ -36,7 +37,8 @@
                         ['label' => 'Manajemen Pesanan', 'description' => 'Pantau dan perbarui pesanan', 'icon' => 'receipt_long', 'route' => 'admin.orders.index', 'active' => str_starts_with($currentRoute ?? '', 'admin.orders.')],
                         ['label' => 'Kelola Menu', 'description' => 'Moderasi menu seller', 'icon' => 'restaurant_menu', 'route' => 'admin.menus.index', 'active' => str_starts_with($currentRoute ?? '', 'admin.menus.')],
                         ['label' => 'Kelola Layanan', 'description' => 'Moderasi layanan warga', 'icon' => 'handyman', 'route' => 'admin.services.index', 'active' => str_starts_with($currentRoute ?? '', 'admin.services.')],
-                        ['label' => 'Kelola Info RT', 'description' => 'Buat informasi warga', 'icon' => 'campaign', 'route' => 'admin.info-rt.index', 'active' => str_starts_with($currentRoute ?? '', 'admin.info-rt.')],
+                        ['label' => 'Kelola Info RT', 'description' => 'Buat informasi warga', 'icon' => 'campaign', 'route' => 'admin.info-rt.index', 'active' => str_starts_with($currentRoute ?? '', 'admin.info-rt.') && ! str_starts_with($currentRoute ?? '', 'admin.info-rt.gallery.')],
+                        ['label' => 'Galeri Kegiatan', 'description' => 'Kelola foto kegiatan warga', 'icon' => 'photo_library', 'route' => 'admin.info-rt.gallery.index', 'active' => str_starts_with($currentRoute ?? '', 'admin.info-rt.gallery.')],
                     ],
                 ],
                 [
@@ -90,6 +92,13 @@
                 'title' => 'Edit Informasi RT',
                 'description' => 'Perbarui informasi yang akan dibaca warga.',
                 'icon' => 'edit_note',
+                'actions' => [],
+            ],
+            $currentRoute === 'admin.info-rt.gallery.index' => [
+                'eyebrow' => 'Konten Warga',
+                'title' => 'Galeri Kegiatan',
+                'description' => 'Kelola dokumentasi kegiatan warga yang tampil di halaman publik.',
+                'icon' => 'photo_library',
                 'actions' => [],
             ],
             str_starts_with($currentRoute ?? '', 'admin.users.') || str_starts_with($currentRoute ?? '', 'superadmin.users.') => [

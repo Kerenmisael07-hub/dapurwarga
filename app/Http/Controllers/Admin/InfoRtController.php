@@ -20,7 +20,7 @@ class InfoRtController extends Controller
         $contacts = RtContact::latest()->paginate(10);
         $gallery = RtGallery::latest()->paginate(10);
 
-        return view('admin.info-rt.community', compact('active', 'settings', 'announcements', 'contacts', 'gallery'));
+        return view('admin.info-rt.index', compact('active', 'settings', 'announcements', 'contacts', 'gallery'));
     }
 
     public function updateSettings(Request $request)

@@ -22,8 +22,6 @@ class ServiceController extends Controller
 
         $services = Service::with('seller')
             ->where('status', 'tersedia')
-            ->where('available', true)
-            ->whereHas('seller', fn (Builder $query) => $query->where('is_active', true))
             ->when($category, fn (Builder $query) => $query->where('category', $category))
             ->when($search, function (Builder $query) use ($search) {
                 $query->where(function (Builder $inner) use ($search) {
@@ -36,7 +34,6 @@ class ServiceController extends Controller
             ->get();
 
         $categories = Service::where('status', 'tersedia')
-            ->where('available', true)
             ->select('category')
             ->distinct()
             ->orderBy('category')
@@ -85,7 +82,6 @@ class ServiceController extends Controller
         if (empty($data['whatsapp_number'])) {
             $data['whatsapp_number'] = auth()->user()->no_wa;
         }
-        $data['available'] = $data['status'] === 'tersedia';
 
         unset($data['foto']);
 
@@ -110,7 +106,6 @@ class ServiceController extends Controller
         $this->authorizeService($service);
 
         $data = $this->validated($request);
-        $data['available'] = $data['status'] === 'tersedia';
         unset($data['foto']);
 
         $oldPhoto = $service->getRawOriginal('foto');
@@ -140,8 +135,7 @@ class ServiceController extends Controller
     public function toggleStatus(Service $service)
     {
         $this->authorizeService($service);
-        $status = $service->status === 'tersedia' ? 'sibuk' : 'tersedia';
-        $service->update(['status' => $status, 'available' => $status === 'tersedia']);
+        $service->update(['status' => $service->status === 'tersedia' ? 'sibuk' : 'tersedia']);
 
         return back()->with('success', $service->status === 'tersedia' ? 'Layanan ditandai tersedia.' : 'Layanan ditandai sedang sibuk.');
     }

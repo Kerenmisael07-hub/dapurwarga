@@ -28,6 +28,7 @@ class User extends Authenticatable
         'nama_lapak',
         'no_wa',
         'lapak_buka',
+        'is_active',
         'foto_profile',
     ];
 

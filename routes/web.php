@@ -94,6 +94,9 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('/orders', [AdminContentController::class, 'orders'])->name('orders.index');
         Route::patch('/orders/{order}/status', [AdminContentController::class, 'updateOrderStatus'])->name('orders.status');
         Route::get('/info-rt', [AdminInfoRtController::class, 'index'])->name('info-rt.index');
+        Route::get('/info-rt/gallery', [AdminInfoRtController::class, 'gallery'])->name('info-rt.gallery.index');
+        Route::post('/info-rt/gallery', [AdminInfoRtController::class, 'storeGallery'])->name('info-rt.gallery.store');
+        Route::delete('/info-rt/gallery/{gallery}', [AdminInfoRtController::class, 'destroyGallery'])->name('info-rt.gallery.destroy');
         Route::get('/info-rt/create', [AdminInfoRtController::class, 'create'])->name('info-rt.create');
         Route::post('/info-rt', [AdminInfoRtController::class, 'store'])->name('info-rt.store');
         Route::get('/info-rt/{rtContent}/edit', [AdminInfoRtController::class, 'edit'])->name('info-rt.edit');

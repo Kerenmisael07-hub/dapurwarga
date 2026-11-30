@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Menu;
 use App\Models\MenuLike;
+use App\Models\RtContact;
 use App\Models\RtContent;
+use App\Models\RtGallery;
+use App\Models\RtSetting;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -93,6 +96,9 @@ class HomeController extends Controller
                 ->orderByDesc('is_pinned')
                 ->orderByDesc('published_at')
                 ->paginate(6),
+            'settings' => RtSetting::query()->pluck('value', 'key'),
+            'contacts' => RtContact::latest()->limit(6)->get(),
+            'gallery' => RtGallery::latest()->limit(6)->get(),
         ]);
     }
 
@@ -119,7 +125,6 @@ class HomeController extends Controller
                 ->get(),
             'services' => $query === '' ? collect() : Service::with('provider')
                 ->where('available', true)
-                ->where('status', 'tersedia')
                 ->where(function (Builder $builder) use ($query) {
                     $builder->where('name', 'like', "%{$query}%")
                         ->orWhere('description', 'like', "%{$query}%")

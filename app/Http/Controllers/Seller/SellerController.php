@@ -11,12 +11,13 @@ class SellerController extends Controller
     {
         $user = auth()->user();
         $menus = $user->menus()->latest()->get();
+        $services = $user->services()->latest()->get();
 
         $totalAktif = $menus->where('available', true)->count();
         $totalTerjual = $menus->sum('sold');
         $totalPorsi = $menus->sum('stock');
 
-        return view('seller.dashboard', compact('menus', 'totalAktif', 'totalTerjual', 'totalPorsi'));
+        return view('seller.dashboard', compact('menus', 'services', 'totalAktif', 'totalTerjual', 'totalPorsi'));
     }
 
     public function toggleLapak(Request $request)

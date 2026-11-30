@@ -36,11 +36,7 @@ class AdminContentController extends Controller
 
     public function toggleService(Service $service)
     {
-        $available = ! $service->available;
-        $service->update([
-            'available' => $available,
-            'status' => $available ? 'tersedia' : 'sibuk',
-        ]);
+        $service->update(['available' => ! $service->available]);
 
         return back()->with('success', 'Status layanan berhasil diperbarui.');
     }

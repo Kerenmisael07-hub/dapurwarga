@@ -21,7 +21,6 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->enum('status', ['tersedia', 'sibuk'])->default('tersedia');
             $table->string('whatsapp_number')->nullable();
-            $table->boolean('available')->default(true);
             $table->timestamps();
         });
     }

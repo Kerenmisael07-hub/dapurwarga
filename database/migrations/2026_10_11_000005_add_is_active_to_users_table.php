@@ -8,19 +8,15 @@ return new class extends Migration
 {
     public function up(): void
     {
-        if (! Schema::hasColumn('users', 'is_active')) {
-            Schema::table('users', function (Blueprint $table) {
-                $table->boolean('is_active')->default(true)->after('lapak_buka');
-            });
-        }
+        Schema::table('users', function (Blueprint $table) {
+            $table->boolean('is_active')->default(true)->after('lapak_buka');
+        });
     }
 
     public function down(): void
     {
-        if (Schema::hasColumn('users', 'is_active')) {
-            Schema::table('users', function (Blueprint $table) {
-                $table->dropColumn('is_active');
-            });
-        }
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn('is_active');
+        });
     }
 };

@@ -29,7 +29,7 @@ class AdminDashboardController extends Controller
             'pendingOrderCount' => Order::whereIn('status', [Order::STATUS_BARU, Order::STATUS_DIPROSES])->count(),
             'completedOrderCount' => Order::where('status', Order::STATUS_SELESAI)->count(),
             'activeMenuCount' => Menu::where('available', true)->count(),
-            'activeServiceCount' => Service::where('available', true)->count(),
+            'activeServiceCount' => Service::where('status', 'tersedia')->count(),
             'activeSellerCount' => User::where('role', 'seller')->where('is_active', true)->count(),
             'recentOrders' => Order::with('seller')->latest()->limit(6)->get(),
             'orderStatuses' => collect(Order::statuses())

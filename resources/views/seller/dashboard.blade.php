@@ -176,6 +176,65 @@
                 </div>
             @endif
         </div>
+        <div>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-stack-md">
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-on-surface">Layanan Saya</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant mt-1">Kelola jasa dan keahlian yang Anda tawarkan.</p>
+                </div>
+                <a href="{{ route('seller.services.index') }}" class="font-label-md text-label-md text-primary hover:underline flex items-center gap-1">
+                    Kelola semua layanan
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </a>
+            </div>
+            @if ($services->isEmpty())
+                <div class="bg-surface-container-lowest border border-dashed border-outline-variant rounded-xl p-stack-lg flex flex-col items-center justify-center text-center gap-4 min-h-[240px]">
+                    <span class="material-symbols-outlined text-5xl text-on-surface-variant">handyman</span>
+                    <div>
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Belum ada layanan</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Tambahkan jasa atau keahlian agar warga dapat menemukannya.</p>
+                    </div>
+                    <a href="{{ route('seller.services.create') }}" class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md text-label-md flex items-center gap-2 hover:bg-primary/90 transition-colors">
+                        <span class="material-symbols-outlined">add</span>
+                        Tambah Layanan
+                    </a>
+                </div>
+            @else
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-stack-md">
+                    @foreach ($services as $service)
+                        <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex flex-col gap-4">
+                            <div class="flex items-start gap-3">
+                                <div class="shrink-0 w-20 h-20 rounded-lg overflow-hidden bg-surface-container border border-outline-variant flex items-center justify-center">
+                                    @if ($service->foto)
+                                        <img src="{{ asset($service->foto) }}" alt="Foto {{ $service->name }}" class="w-full h-full object-cover">
+                                    @else
+                                        <span class="material-symbols-outlined text-2xl text-on-surface-variant">handyman</span>
+                                    @endif
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-caption text-on-surface-variant truncate">{{ $service->category }}</span>
+                                        <span class="shrink-0 rounded-full {{ $service->status === 'tersedia' ? 'bg-secondary-container text-on-secondary-container' : 'bg-error-container text-on-error-container' }} px-2 py-0.5 text-[10px] font-bold uppercase">
+                                            {{ $service->status === 'tersedia' ? 'Aktif' : 'Tidak aktif' }}
+                                        </span>
+                                    </div>
+                                    <h3 class="font-label-md text-label-md text-on-surface leading-tight mt-1 line-clamp-2">{{ $service->name }}</h3>
+                                    <p class="font-caption text-caption text-on-surface-variant mt-1">
+                                        {{ $service->price > 0 ? 'Rp '.number_format($service->price, 0, ',', '.') : 'Tarif Negosiasi' }}
+                                    </p>
+                                </div>
+                            </div>
+                            <p class="font-caption text-caption text-on-surface-variant line-clamp-2 min-h-[2.5rem]">
+                                {{ $service->description ?: 'Belum ada deskripsi layanan.' }}
+                            </p>
+                            <a href="{{ route('seller.services.edit', $service) }}" class="mt-auto border border-outline-variant rounded-lg px-3 py-2 text-center font-label-md text-label-md text-on-surface hover:bg-surface-container transition-colors">
+                                Edit Layanan
+                            </a>
+                        </article>
+                    @endforeach
+                </div>
+            @endif
+        </div>
     </div>
 </div>
 </main>

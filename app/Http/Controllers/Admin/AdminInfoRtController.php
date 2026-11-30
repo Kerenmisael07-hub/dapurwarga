@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\RtContent;
+use App\Models\RtGallery;
 use App\Rules\GambarUpload;
 use App\Support\HandlesSquareImages;
 use Illuminate\Http\Request;
@@ -30,6 +31,34 @@ class AdminInfoRtController extends Controller
             'categories' => self::CATEGORIES,
             'filters' => $request->only(['search', 'category', 'status']),
         ]);
+    }
+
+    public function gallery()
+    {
+        return view('admin.info-rt.gallery', [
+            'gallery' => RtGallery::latest()->paginate(12),
+        ]);
+    }
+
+    public function storeGallery(Request $request)
+    {
+        $request->validate([
+            'image_upload' => ['required', new GambarUpload],
+        ]);
+
+        RtGallery::create([
+            'image' => $this->storeSquareImage($request->file('image_upload'), 'uploads/info-rt/gallery', 1000),
+        ]);
+
+        return redirect()->route('admin.info-rt.gallery.index')->with('success', 'Foto galeri berhasil ditambahkan.');
+    }
+
+    public function destroyGallery(RtGallery $gallery)
+    {
+        $this->deleteStoredImage($gallery->getRawOriginal('image'));
+        $gallery->delete();
+
+        return back()->with('success', 'Foto galeri berhasil dihapus.');
     }
 
     public function create()
@@ -60,6 +89,9 @@ class AdminInfoRtController extends Controller
     public function update(Request $request, RtContent $rtContent)
     {
         $data = $this->validated($request);
+        if ($rtContent->title !== $data['title']) {
+            $data['slug'] = $this->uniqueSlug($data['title'], $rtContent->id);
+        }
         $data['updated_by'] = auth()->id();
         $data['published_at'] = $data['status'] === 'published'
             ? ($rtContent->published_at ?? now())

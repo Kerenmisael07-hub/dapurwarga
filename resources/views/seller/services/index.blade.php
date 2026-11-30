@@ -38,15 +38,15 @@
                         <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
                             <div class="flex items-start justify-between gap-3">
                                 <span class="bg-surface-container-high text-on-surface-variant text-caption px-2 py-1 rounded">{{ $service->category }}</span>
-                                <span class="text-caption {{ $service->available ? 'text-secondary' : 'text-error' }}">{{ $service->available ? 'Aktif' : 'Tidak aktif' }}</span>
+                                <span class="text-caption {{ $service->status === 'tersedia' ? 'text-secondary' : 'text-error' }}">{{ $service->status === 'tersedia' ? 'Aktif' : 'Tidak aktif' }}</span>
                             </div>
                             <div>
                                 <h2 class="font-headline-md text-headline-md text-primary">{{ $service->name }}</h2>
                                 <p class="font-body-md text-body-md text-on-surface-variant mt-2">{{ $service->description ?: 'Tidak ada deskripsi.' }}</p>
                             </div>
-                            @if ($service->price)
-                                <p class="font-label-md text-label-md text-primary">{{ $service->price }}</p>
-                            @endif
+                            <p class="font-label-md text-label-md text-primary">
+                                {{ $service->price > 0 ? 'Rp '.number_format($service->price, 0, ',', '.') : 'Tarif Negosiasi' }}
+                            </p>
                             <div class="flex gap-2 mt-auto pt-3 border-t border-outline-variant">
                                 <a href="{{ route('seller.services.edit', $service) }}" class="flex-1 text-center border border-outline-variant rounded-lg px-3 py-2 font-label-md text-label-md">Edit</a>
                                 <form method="POST" action="{{ route('seller.services.destroy', $service) }}" onsubmit="return confirm('Hapus layanan ini?')">
