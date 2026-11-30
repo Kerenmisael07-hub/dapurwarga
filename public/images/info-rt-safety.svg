@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Keamanan lingkungan RT</title>
+  <desc id="desc">Ilustrasi pos keamanan dan lingkungan yang aman</desc>
+  <rect width="1200" height="700" fill="#e8edf4"/>
+  <rect y="470" width="1200" height="230" fill="#aebfd0"/>
+  <circle cx="960" cy="125" r="70" fill="#f4d28a"/>
+  <path d="M0 445 190 290l160 155 190-190 190 190 190-145 280 145v45H0Z" fill="#647b91"/>
+  <path d="M290 470V260h330v210" fill="#f4e3c9" stroke="#3b5167" stroke-width="12"/>
+  <path d="m260 265 195-120 195 120Z" fill="#3b5167" stroke="#293b4e" stroke-width="12"/>
+  <rect x="402" y="350" width="110" height="120" fill="#8ba4b5" stroke="#3b5167" stroke-width="10"/>
+  <path d="M455 176v70M420 210h70" stroke="#f4d28a" stroke-width="18" stroke-linecap="round"/>
+  <g stroke="#263b50" stroke-width="10" stroke-linecap="round">
+    <circle cx="785" cy="530" r="28" fill="#c98868"/><path d="M785 560v106M785 595l-42 42M785 595l42 42"/>
+    <circle cx="960" cy="530" r="28" fill="#dca078"/><path d="M960 560v106M960 595l-42 42M960 595l42 42"/>
+  </g>
+  <path d="M735 545q50-75 100 0v65H735ZM910 545q50-75 100 0v65H910Z" fill="#d9a83d"/>
+</svg>

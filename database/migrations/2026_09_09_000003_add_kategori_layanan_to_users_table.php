@@ -8,17 +8,21 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->enum('kategori_layanan', ['servis', 'makanan'])
-                ->nullable()
-                ->after('role');
-        });
+        if (! Schema::hasColumn('users', 'kategori_layanan')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->enum('kategori_layanan', ['servis', 'makanan'])
+                    ->nullable()
+                    ->after('role');
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('kategori_layanan');
-        });
+        if (Schema::hasColumn('users', 'kategori_layanan')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->dropColumn('kategori_layanan');
+            });
+        }
     }
 };

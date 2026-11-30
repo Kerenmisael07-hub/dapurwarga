@@ -34,10 +34,17 @@ class DatabaseSeeder extends Seeder
                 'no_wa' => '081356733258',
             ],
             [
-                'name' => 'Layanan',
+                'name' => 'Seller Layanan',
                 'email' => 'layanan@dapurwarga',
-                'role' => 'layanan',
+                'role' => 'seller',
                 'kategori_layanan' => 'servis',
+            ],
+            [
+                'name' => 'Mart',
+                'email' => 'Mart@gmail.com',
+                'role' => 'seller',
+                'nama_lapak' => 'Lapak Mart',
+                'no_wa' => '081234567890',
             ],
         ];
 
@@ -47,6 +54,7 @@ class DatabaseSeeder extends Seeder
                 [
                     'name' => $user['name'],
                     'role' => $user['role'],
+                    'is_active' => true,
                     'kategori_layanan' => $user['kategori_layanan'] ?? null,
                     'nama_lapak' => $user['nama_lapak'] ?? null,
                     'no_wa' => $user['no_wa'] ?? null,
@@ -55,5 +63,10 @@ class DatabaseSeeder extends Seeder
                 ],
             );
         }
+
+        $this->call(RtContentSeeder::class);
+        $this->call(MenuSeeder::class);
+        $this->call(UserMartSeeder::class);
+        $this->call(ServiceSeeder::class);
     }
 }

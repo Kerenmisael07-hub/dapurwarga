@@ -5,7 +5,7 @@
 <body class="bg-surface text-on-surface h-screen flex overflow-hidden">
 @php
     $days = ['SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB', 'MIN'];
-    $categories = ['Sarapan', 'Makan Siang', 'Cemilan', 'Lauk Pauk', 'Minuman'];
+    $categories = ['Sarapan', 'Bubur', 'Makan Siang', 'Cemilan', 'Lauk Pauk', 'Minuman'];
 @endphp
 @include('seller.partials.sidebar', ['active' => 'menu'])
 <!-- Main Content -->

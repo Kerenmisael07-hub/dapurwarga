@@ -1,1 +1,39 @@
-<h1>Superadmin Dashboard</h1>
+@extends('admin.layout')
+
+@section('content')
+<div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        @foreach ([['Total pengguna', $userCount, 'group'], ['Admin & superadmin', $adminCount + $superadminCount, 'admin_panel_settings'], ['Total seller', $sellerCount, 'storefront'], ['Akun nonaktif', $inactiveUserCount, 'person_off']] as [$label, $value, $icon])
+            <div class="bg-white border border-[#e4e4eb] rounded-xl p-5 shadow-[0_2px_8px_rgba(16,17,66,0.03)]"><div class="flex items-center justify-between"><p class="text-sm text-[#686878]">{{ $label }}</p><span class="material-symbols-outlined text-[#57578d]">{{ $icon }}</span></div><p class="text-3xl font-bold text-[#171746] mt-5">{{ number_format($value) }}</p></div>
+        @endforeach
+    </div>
+    <div class="mb-8 flex flex-wrap justify-end gap-3">
+        <a href="{{ route('superadmin.users.create') }}" class="inline-flex items-center gap-2 rounded-lg bg-[#101142] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#20205d]"><span class="material-symbols-outlined text-[18px]">person_add</span>Tambah Pengguna</a>
+        <a href="{{ route('admin.info-rt.create') }}" class="inline-flex items-center gap-2 rounded-lg bg-[#57578d] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#464675]"><span class="material-symbols-outlined text-[18px]">campaign</span>Buat Info RT</a>
+        <a href="{{ route('admin.users.index') }}" class="inline-flex items-center gap-2 rounded-lg border border-[#dedee6] bg-white px-4 py-3 text-sm font-semibold text-[#171746] hover:bg-[#f1f1f5]"><span class="material-symbols-outlined text-[18px]">manage_accounts</span>Kelola Pengguna</a>
+    </div>
+
+    <div class="grid lg:grid-cols-[1.45fr_1fr] gap-5 mb-5">
+        <section class="bg-white border border-[#e4e4eb] rounded-xl p-6 shadow-[0_2px_8px_rgba(16,17,66,0.03)]">
+            <div class="flex items-start justify-between mb-5"><div><h2 class="text-lg font-bold text-[#171746]">Pengguna terbaru</h2><p class="text-sm text-[#686878] mt-1">Akun yang baru terdaftar di sistem.</p></div><a href="{{ route('admin.users.index') }}" class="inline-flex items-center gap-1 rounded-lg border border-[#57578d] px-3 py-2 text-xs font-bold text-[#57578d] transition hover:bg-[#57578d] hover:text-white">Lihat semua <span class="material-symbols-outlined text-[15px]">arrow_forward</span></a></div>
+            @forelse ($recentUsers as $user)
+                <div class="flex items-center justify-between gap-4 border-t border-[#eeeeF2] py-3.5"><div class="flex items-center gap-3 min-w-0"><div class="w-9 h-9 rounded-full bg-[#ededf5] text-[#424274] flex items-center justify-center text-xs font-bold">{{ $user->initials }}</div><div class="min-w-0"><p class="font-semibold text-sm text-[#272743] truncate">{{ $user->name }}</p><p class="text-xs text-[#858593] truncate mt-0.5">{{ $user->email }}</p></div></div><span class="shrink-0 rounded-full bg-[#f0f0f7] text-[#57578d] px-3 py-1 text-xs font-semibold capitalize">{{ $user->role }}</span></div>
+            @empty <p class="py-8 text-sm text-[#858593] text-center">Belum ada pengguna.</p> @endforelse
+        </section>
+        <section class="bg-[#101142] text-white rounded-xl p-6">
+            <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center"><span class="material-symbols-outlined">security</span></div><div><h2 class="text-lg font-bold">Kontrol akses</h2><p class="text-sm text-white/60 mt-1">Distribusi role pengguna</p></div></div>
+            @foreach (['superadmin' => 'Superadmin', 'admin' => 'Admin', 'seller' => 'Seller'] as $role => $label)
+                <div class="flex items-center justify-between border-t border-white/10 py-3 text-sm"><span class="text-white/75">{{ $label }}</span><strong>{{ number_format($roleCounts[$role]) }}</strong></div>
+            @endforeach
+            <div class="mt-4 pt-4 border-t border-white/10 flex justify-between text-sm"><span class="text-white/60">Akun aktif</span><strong>{{ number_format($activeUserCount) }}</strong></div>
+        </section>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+        <section class="bg-white border border-[#e4e4eb] rounded-xl p-5 shadow-[0_2px_8px_rgba(16,17,66,0.03)]"><div class="flex items-center justify-between mb-3"><h2 class="font-bold text-[#171746]">Admin terbaru</h2><a href="{{ route('admin.users.index', ['role' => 'admin']) }}" class="inline-flex items-center gap-1 rounded-lg border border-[#57578d] px-2.5 py-1.5 text-xs font-bold text-[#57578d] transition hover:bg-[#57578d] hover:text-white">Kelola <span class="material-symbols-outlined text-[15px]">arrow_forward</span></a></div>@forelse ($recentAdmins as $user)<div class="flex items-center justify-between gap-3 border-t border-[#eeeeF2] py-3"><span class="text-sm font-medium truncate">{{ $user->name }}</span><span class="text-xs {{ $user->is_active ? 'text-[#17804b]' : 'text-[#b42318]' }}">{{ $user->is_active ? 'Aktif' : 'Nonaktif' }}</span></div>@empty<p class="text-sm text-[#858593] py-4">Belum ada admin.</p>@endforelse</section>
+        <section class="bg-white border border-[#e4e4eb] rounded-xl p-5 shadow-[0_2px_8px_rgba(16,17,66,0.03)]"><h2 class="font-bold text-[#171746] mb-3">Akun nonaktif</h2>@forelse ($recentlyDisabled as $user)<div class="flex items-center justify-between gap-3 border-t border-[#eeeeF2] py-3"><span class="text-sm font-medium truncate">{{ $user->name }}</span><span class="text-xs text-[#b42318]">Nonaktif</span></div>@empty<p class="text-sm text-[#858593] py-4">Semua akun aktif.</p>@endforelse</section>
+        <section class="bg-white border border-[#e4e4eb] rounded-xl p-5 shadow-[0_2px_8px_rgba(16,17,66,0.03)]"><h2 class="font-bold text-[#171746] mb-3">Aktivitas terakhir</h2>@forelse ($recentActivity as $user)<div class="flex items-center gap-3 border-t border-[#eeeeF2] py-3"><span class="material-symbols-outlined text-[#57578d] text-[18px]">history</span><div class="min-w-0"><p class="text-sm text-[#272743] truncate">Data {{ $user->name }} diperbarui</p><p class="text-xs text-[#858593] mt-0.5">{{ $user->updated_at?->diffForHumans() }}</p></div></div>@empty<p class="text-sm text-[#858593] py-4">Belum ada aktivitas.</p>@endforelse</section>
+    </div>
+    <section class="mt-5 bg-white border border-[#e4e4eb] rounded-xl p-5 shadow-[0_2px_8px_rgba(16,17,66,0.03)]"><div class="flex items-center justify-between mb-4"><div><h2 class="font-bold text-[#171746]">Konten Info RT</h2><p class="text-sm text-[#686878] mt-1">{{ $rtContentCount }} total konten informasi</p></div><a href="{{ route('admin.info-rt.index') }}" class="inline-flex items-center gap-1.5 rounded-lg border border-[#57578d] px-3 py-2 text-sm font-semibold text-[#57578d] transition hover:bg-[#57578d] hover:text-white">Kelola konten <span class="material-symbols-outlined text-[17px]">arrow_forward</span></a></div><div class="grid grid-cols-3 gap-3 mb-4">@foreach ([['Published', $rtPublishedCount], ['Draft', $rtDraftCount], ['Archived', $rtArchivedCount]] as [$label, $value])<div class="rounded-lg bg-[#f5f5f8] p-3"><p class="text-xs text-[#686878]">{{ $label }}</p><p class="text-xl font-bold text-[#171746] mt-1">{{ $value }}</p></div>@endforeach</div><div class="flex flex-wrap gap-2">@forelse ($recentRtContents as $content)<a href="{{ route('admin.info-rt.edit', $content) }}" class="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-[#d9d9e7] bg-[#f8f8fb] px-3 py-2 text-left text-xs font-semibold text-[#57578d] transition hover:border-[#57578d] hover:bg-[#57578d] hover:text-white"><span class="truncate">{{ $content->title }}</span><span class="material-symbols-outlined shrink-0 text-[16px]">edit</span></a>@empty<span class="text-sm text-[#858593]">Belum ada konten Info RT.</span>@endforelse</div></section>
+</div>
+@endsection

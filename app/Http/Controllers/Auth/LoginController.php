@@ -23,7 +23,15 @@ class LoginController extends Controller
         ]);
 
         if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
+        if (! Auth::user()->is_active) {
+            Auth::logout();
+
+            return back()->withErrors([
+                'email' => 'Akun kamu sedang dinonaktifkan.',
+            ])->onlyInput('email');
+        }
+
+        $request->session()->regenerate();
             $user = Auth::user();
 
             // Pengalihan halaman (Redirect) otomatis berdasarkan role user
@@ -31,8 +39,6 @@ class LoginController extends Controller
                 return redirect()->intended('/superadmin/dashboard');
             } elseif ($user->role === 'admin') {
                 return redirect()->intended('/admin/dashboard');
-            } elseif ($user->role === 'layanan') {
-                return redirect()->intended('/layanan/dashboard');
             } else {
                 return redirect()->intended('/seller/dashboard');
             }

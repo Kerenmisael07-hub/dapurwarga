@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Menu;
 use App\Models\MenuLike;
+use App\Models\RtContent;
+use App\Models\Service;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -15,20 +17,14 @@ class HomeController extends Controller
         $sort = $request->query('sort') === 'terbaru' ? 'terbaru' : 'populer';
 
         $menus = $this->menuQuery()
-            ->when(
-                $sort === 'terbaru',
-                fn (Builder $query) => $query->orderByDesc('created_at'),
-                fn (Builder $query) => $this->orderByMostLiked($query),
-            )
+            ->inRandomOrder()
             ->take(6)
             ->get();
 
-        // Menu yang paling banyak sukanya -> masuk rekomendasi.
+        // Rekomendasi ikut diacak agar seller yang tampil tidak monoton.
         $topMenus = $this->menuQuery()
             ->has('likes')
-            ->orderByDesc('likes_count')
-            ->orderByDesc('sold')
-            ->orderByDesc('created_at')
+            ->inRandomOrder()
             ->take(3)
             ->get();
 
@@ -61,11 +57,7 @@ class HomeController extends Controller
         $menus = $this->menuQuery()
             ->when($category, fn (Builder $query) => $query->where('category', $category))
             ->when($day, fn (Builder $query) => $query->whereJsonContains('days', $day))
-            ->when(
-                $sort === 'terbaru',
-                fn (Builder $query) => $query->orderByDesc('created_at'),
-                fn (Builder $query) => $this->orderByMostLiked($query),
-            )
+            ->inRandomOrder()
             ->get();
 
         $likedIds = MenuLike::likedMenuIds($menus->pluck('id'));
@@ -81,6 +73,72 @@ class HomeController extends Controller
         ]);
     }
 
+    public function layanan()
+    {
+        return view('layanan.index', [
+            'active' => 'layanan',
+            'services' => Service::with('provider')
+                ->where('available', true)
+                ->whereHas('provider', fn (Builder $query) => $query->where('is_active', true))
+                ->latest()
+                ->get(),
+        ]);
+    }
+
+    public function infoRt()
+    {
+        return view('info-rt', [
+            'active' => 'info-rt',
+            'contents' => RtContent::published()
+                ->orderByDesc('is_pinned')
+                ->orderByDesc('published_at')
+                ->paginate(6),
+        ]);
+    }
+
+    public function infoRtDetail(RtContent $rtContent)
+    {
+        abort_unless($rtContent->status === 'published' && (! $rtContent->published_at || $rtContent->published_at->isPast()), 404);
+
+        return view('info-rt-detail', ['content' => $rtContent, 'active' => 'info-rt']);
+    }
+
+    public function search(Request $request)
+    {
+        $query = trim((string) $request->query('q', ''));
+
+        return view('search', [
+            'query' => $query,
+            'menus' => $query === '' ? collect() : $this->menuQuery()
+                ->where(function (Builder $builder) use ($query) {
+                    $builder->where('name', 'like', "%{$query}%")
+                        ->orWhere('description', 'like', "%{$query}%")
+                        ->orWhere('category', 'like', "%{$query}%");
+                })
+                ->take(12)
+                ->get(),
+            'services' => $query === '' ? collect() : Service::with('provider')
+                ->where('available', true)
+                ->where(function (Builder $builder) use ($query) {
+                    $builder->where('name', 'like', "%{$query}%")
+                        ->orWhere('description', 'like', "%{$query}%")
+                        ->orWhere('category', 'like', "%{$query}%");
+                })
+                ->take(12)
+                ->get(),
+            'contents' => $query === '' ? collect() : RtContent::published()
+                ->where(function (Builder $builder) use ($query) {
+                    $builder->where('title', 'like', "%{$query}%")
+                        ->orWhere('excerpt', 'like', "%{$query}%")
+                        ->orWhere('content', 'like', "%{$query}%")
+                        ->orWhere('category', 'like', "%{$query}%");
+                })
+                ->latest('published_at')
+                ->take(12)
+                ->get(),
+        ]);
+    }
+
     private function menuQuery(): Builder
     {
         return Menu::with('seller')
@@ -88,20 +146,6 @@ class HomeController extends Controller
             ->where('available', true);
     }
 
-    /**
-     * Urutan rekomendasi: makin banyak suka, makin di atas.
-     */
-    private function orderByMostLiked(Builder $query): Builder
-    {
-        return $query
-            ->orderByDesc('likes_count')
-            ->orderByDesc('sold')
-            ->orderByDesc('created_at');
-    }
-
-    /**
-     * Lapak favorit = lapak yang sukanya paling banyak, jumlah menu jadi pemutus seri.
-     */
     private function topSellers()
     {
         return User::where('role', 'seller')
@@ -113,8 +157,7 @@ class HomeController extends Controller
                     ->join('menus', 'menus.id', '=', 'menu_likes.menu_id')
                     ->whereColumn('menus.user_id', 'users.id'),
             ])
-            ->orderByDesc('likes_total')
-            ->orderByDesc('menus_count')
+            ->inRandomOrder()
             ->take(3)
             ->get();
     }

@@ -23,6 +23,7 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'is_active',
         'kategori_layanan',
         'nama_lapak',
         'no_wa',
@@ -51,6 +52,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'lapak_buka' => 'boolean',
+            'is_active' => 'boolean',
         ];
     }
 
@@ -62,6 +64,21 @@ class User extends Authenticatable
     public function orders()
     {
         return $this->hasMany(Order::class, 'user_id');
+    }
+
+    public function services()
+    {
+        return $this->hasMany(Service::class, 'user_id');
+    }
+
+    public function authoredRtContents()
+    {
+        return $this->hasMany(RtContent::class, 'author_id');
+    }
+
+    public function updatedRtContents()
+    {
+        return $this->hasMany(RtContent::class, 'updated_by');
     }
 
     public function whatsappNumber(): string

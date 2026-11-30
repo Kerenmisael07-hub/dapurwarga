@@ -5,26 +5,15 @@
 @section('content')
     <div class="py-stack-lg md:py-section-gap grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div class="lg:col-span-8 flex flex-col gap-8">
-            <header class="flex flex-col gap-stack-sm border-b border-outline-variant pb-6">
-                <h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Jadwal Kuliner Mingguan</h1>
-                <p class="font-body-lg text-body-lg text-on-surface-variant">Dukung tetangga kita dengan memesan sajian rumah tangga terbaik. Jadwal buka pre-order dan ketersediaan mingguan di area RT kita.</p>
+            <header class="flex flex-col gap-stack-sm border-b border-outline-variant bg-transparent pb-5">
+                <h1 class="text-2xl font-bold leading-tight text-primary md:text-3xl">Jadwal Kuliner Mingguan</h1>
+                <p class="max-w-3xl text-sm leading-6 text-on-surface-variant md:text-base">Dukung tetangga kita dengan memesan sajian rumah tangga terbaik. Jadwal buka pre-order dan ketersediaan mingguan di area RT kita.</p>
             </header>
 
             <div class="flex flex-col gap-4">
                 <div class="flex flex-wrap gap-2 items-center">
-                    <span class="font-label-md text-label-md text-on-surface-variant mr-2">Urutkan:</span>
-                    <a href="{{ request()->fullUrlWithQuery(['sort' => 'populer']) }}"
-                        class="press-anim px-4 py-1.5 rounded-full font-label-md text-label-md {{ $sort === 'populer' ? 'bg-primary text-on-primary' : 'border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors' }}">
-                        Paling Disukai
-                    </a>
-                    <a href="{{ request()->fullUrlWithQuery(['sort' => 'terbaru']) }}"
-                        class="press-anim px-4 py-1.5 rounded-full font-label-md text-label-md {{ $sort === 'terbaru' ? 'bg-primary text-on-primary' : 'border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors' }}">
-                        Terbaru
-                    </a>
-                </div>
-                <div class="flex flex-wrap gap-2 items-center">
                     <span class="font-label-md text-label-md text-on-surface-variant mr-2">Kategori:</span>
-                    @foreach (['Semua' => null, 'Sarapan' => 'Sarapan', 'Makan Siang' => 'Makan Siang', 'Cemilan' => 'Cemilan', 'Lauk Pauk' => 'Lauk Pauk'] as $label => $category)
+                    @foreach (['Semua' => null, 'Sarapan' => 'Sarapan', 'Bubur' => 'Bubur', 'Makan Siang' => 'Makan Siang', 'Cemilan' => 'Cemilan', 'Lauk Pauk' => 'Lauk Pauk', 'Minuman' => 'Minuman'] as $label => $category)
                         <a href="{{ request()->fullUrlWithQuery(['category' => $category, 'day' => $selectedDay]) }}"
                             class="press-anim px-4 py-1.5 rounded-full font-label-md text-label-md {{ $selectedCategory === $category ? 'bg-primary text-on-primary' : 'border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors' }}">
                             {{ $label }}
@@ -41,9 +30,9 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-2 gap-3 md:gap-6">
                 @forelse ($menus as $index => $menu)
-                    <article class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden lift-hover flex flex-col">
+                    <article class="min-w-0 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden lift-hover flex flex-col">
                         <div class="aspect-square w-full relative">
                             @if ($menu->image_url)
                                 <img alt="{{ $menu->name }}" class="object-cover w-full h-full" src="{{ $menu->image_url }}">
@@ -52,55 +41,54 @@
                                     <span class="material-symbols-outlined text-5xl text-on-surface-variant">restaurant</span>
                                 </div>
                             @endif
-                            <div class="absolute top-3 left-3 bg-surface-container-lowest/90 backdrop-blur text-primary px-3 py-1 rounded font-label-md text-label-md text-xs uppercase tracking-wider">
+                            <div class="absolute left-2 top-2 max-w-[70%] truncate rounded bg-surface-container-lowest/90 px-2 py-1 text-[9px] uppercase tracking-wider text-primary backdrop-blur md:left-3 md:top-3 md:px-3 md:text-xs">
                                 {{ $menu->category }}
                             </div>
                             <div class="absolute top-3 right-3">
                                 @include('partials.menu-like', ['menu' => $menu, 'likedIds' => $likedIds])
                             </div>
                         </div>
-                        <div class="p-5 flex flex-col flex-grow gap-3">
+                        <div class="flex flex-grow flex-col gap-2 p-2.5 md:gap-3 md:p-5">
                             <div>
-                                <h2 class="font-headline-md text-headline-md text-on-surface mb-1">{{ $menu->name }}</h2>
-                                <div class="flex items-center gap-2">
-                                    @include('partials.avatar', ['user' => $menu->seller, 'size' => 'w-8 h-8'])
+                                <h2 class="mb-1 line-clamp-2 text-sm font-bold text-on-surface md:text-headline-md md:font-headline-md">{{ $menu->name }}</h2>
+                                <div class="flex min-w-0 items-center gap-1.5 md:gap-2">
+                                    @include('partials.avatar', ['user' => $menu->seller, 'size' => 'w-6 h-6 md:w-8 md:h-8'])
                                     <div class="min-w-0">
-                                        <p class="font-body-md text-body-md text-on-surface-variant truncate">{{ $menu->seller->nama_lapak ?: $menu->seller->name }}</p>
-                                        <p class="font-caption text-caption text-on-surface-variant inline-flex items-center gap-1">
-                                            <span class="w-1.5 h-1.5 rounded-full {{ $menu->seller->lapak_buka ? 'bg-secondary' : 'bg-error' }}"></span>
+                                        <p class="truncate text-[10px] text-on-surface-variant md:text-body-md">{{ $menu->seller->nama_lapak ?: $menu->seller->name }}</p>
+                                        <p class="inline-flex items-center gap-1 truncate text-[9px] text-on-surface-variant md:text-caption">
+                                            <span class="h-1.5 w-1.5 shrink-0 rounded-full {{ $menu->seller->lapak_buka ? 'bg-secondary' : 'bg-error' }}"></span>
                                             {{ $menu->seller->lapak_buka ? 'Lapak Buka' : 'Lapak Tutup' }}
                                         </p>
                                     </div>
                                 </div>
-                                <p class="font-caption text-caption text-on-surface-variant mt-1 inline-flex items-center gap-1">
+                                <p class="mt-1 inline-flex items-center gap-1 text-[9px] text-on-surface-variant md:text-caption">
                                     <span class="material-symbols-outlined text-xs text-rose-400" style="font-variation-settings: 'FILL' 1;">favorite</span>
                                     {{ (int) $menu->likes_count }} suka warga
-                                    @if ($sort === 'populer' && $index < 3 && $menu->likes_count > 0)
+                                    @if ($index < 3 && $menu->likes_count > 0)
                                         <span class="text-primary font-semibold">&middot; masuk rekomendasi</span>
                                     @endif
                                 </p>
                             </div>
                             @if ($menu->description)
-                                <p class="font-caption text-caption text-on-surface-variant line-clamp-2">{{ $menu->description }}</p>
+                                <p class="line-clamp-2 text-[10px] text-on-surface-variant md:text-caption">{{ $menu->description }}</p>
                             @endif
-                            <div class="flex items-center gap-2 mt-2">
-                                <span class="px-2 py-0.5 rounded bg-{{ $menu->available ? 'secondary-container text-on-secondary-container' : 'surface-dim text-on-surface-variant' }} font-caption text-caption">{{ $menu->available ? 'Stok Tersedia' : 'Habis' }}</span>
-                                <span class="font-caption text-caption text-on-surface-variant">Sisa {{ $menu->stock }} porsi</span>
+                            <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                                <span class="rounded bg-{{ $menu->available ? 'secondary-container text-on-secondary-container' : 'surface-dim text-on-surface-variant' }} px-1.5 py-0.5 text-[9px] md:px-2 md:text-caption">{{ $menu->available ? 'Stok Tersedia' : 'Habis' }}</span>
+                                <span class="text-[9px] text-on-surface-variant md:text-caption">Sisa {{ $menu->stock }} porsi</span>
                             </div>
-                            <div class="mt-auto pt-4 flex justify-between items-center border-t border-surface-variant">
-                                <span class="font-headline-md text-headline-md text-primary">Rp {{ number_format($menu->price, 0, ',', '.') }}</span>
+                            <div class="mt-auto flex items-center justify-between gap-1 border-t border-surface-variant pt-2.5 md:pt-4">
+                                <span class="text-sm font-bold text-primary md:text-headline-md md:font-headline-md">Rp {{ number_format($menu->price, 0, ',', '.') }}</span>
                                 @php
                                     $waUrl = $menu->seller->whatsappUrl('Halo, saya ingin memesan '.$menu->name.' dari '.$menu->seller->name.' di DapurWarga.');
                                 @endphp
-                                <a href="{{ $waUrl }}" target="_blank" class="press-anim flex items-center gap-1 bg-secondary text-on-secondary px-4 py-2 rounded font-label-md text-label-md hover:opacity-90 transition-opacity">
-                                    <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">chat</span>
-                                    Pesan
+                                <a href="{{ $waUrl }}" target="_blank" class="press-anim flex shrink-0 items-center gap-1 rounded bg-secondary px-2 py-1.5 text-[10px] font-semibold text-on-secondary transition-opacity hover:opacity-90 md:px-4 md:py-2 md:text-label-md">
+                                    <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">chat</span>Pesan
                                 </a>
                             </div>
                         </div>
                     </article>
                 @empty
-                    <div class="md:col-span-2 border border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-12 text-center min-h-[280px] bg-surface-container-low/50">
+                    <div class="col-span-2 border border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-12 text-center min-h-[280px] bg-surface-container-low/50">
                         <span class="material-symbols-outlined text-5xl text-on-surface-variant mb-4">restaurant</span>
                         <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Belum ada menu terdaftar</h3>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-6">Menu kuliner dari tetangga akan tampil di sini begitu penjual membuka lapaknya.</p>

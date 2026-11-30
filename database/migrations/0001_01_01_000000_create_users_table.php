@@ -19,7 +19,6 @@ return new class extends Migration
             $table->string('password');
             // Kolom role untuk hak akses multi-tingkat (superadmin, admin, seller, layanan)
             $table->enum('role', ['superadmin', 'admin', 'seller', 'layanan'])->default('seller');
-            $table->enum('kategori_layanan', ['servis', 'makanan'])->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

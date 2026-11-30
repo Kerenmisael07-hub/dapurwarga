@@ -13,7 +13,7 @@
 @include('seller.partials.nav', ['active' => 'dashboard'])
 <!-- Content Canvas -->
 <div class="flex-1 overflow-y-auto p-margin-mobile md:p-gutter">
-    <div class="max-w-container-max mx-auto space-y-stack-lg pb-section-gap">
+    <div class="max-w-7xl mx-auto space-y-stack-lg pb-section-gap">
         @if (session('success'))
             <div class="bg-secondary-container text-on-secondary-container font-label-md text-label-md px-4 py-3 rounded-lg flex items-center gap-2">
                 <span class="material-symbols-outlined text-[18px]">check_circle</span>
@@ -27,10 +27,21 @@
             </div>
         @endif
         <!-- Page Header & Global Action -->
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-            <div>
-                <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Manajemen Lapak Saya</h1>
-                <p class="font-body-md text-body-md text-on-surface-variant mt-1">Kelola menu masakan, pantau ketersediaan, dan atur operasional lapak Anda hari ini.</p>
+        <div class="rounded-2xl border border-[#dedee6] bg-white px-5 py-5 shadow-[0_2px_8px_rgba(16,17,66,0.03)] md:px-7 md:py-6">
+            <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <div class="flex items-start gap-3">
+                    <div class="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eeedf8] text-[#57578d] sm:flex">
+                        <span class="material-symbols-outlined">storefront</span>
+                    </div>
+                    <div>
+                        <div class="mb-1 flex flex-wrap items-center gap-2">
+                            <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#57578d]">Panel Seller</span>
+                            <span class="rounded-full bg-[#eeedf8] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#57578d]">Seller</span>
+                        </div>
+                        <h1 class="text-2xl font-bold tracking-tight text-[#171746] md:text-3xl">Dashboard Lapak</h1>
+                        <p class="mt-1 text-sm text-[#686878]">Kelola menu, layanan, pesanan, dan operasional lapak Anda.</p>
+                    </div>
+                </div>
             </div>
         </div>
         <!-- Stats & Status Widget Row -->
